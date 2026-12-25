@@ -1074,6 +1074,8 @@
           <p data-i18n="dev_p">ECU Lab 16 jest obecnie w aktywnej fazie rozwoju sprzętu i oprogramowania. Podane ceny są orientacyjne (komplet: przyrząd + darmowa aplikacja Windows). Sprzedaż ruszy po zakończeniu testów prototypów.</p>
           <div class="support-btns">
             <a href="#suite" id="btnDemoDl2" class="btn btn-amber btn-sm" data-i18n="demo_btn">POBIERZ DEMO.EXE</a>
+            <a href="https://youtube.com/@eculabpro16" target="_blank" rel="noopener" id="btnYoutube" class="btn btn-outline btn-sm">YOUTUBE</a>
+            <a href="https://github.com/eculabpro/eculab16pro" target="_blank" rel="noopener" id="btnGithub" class="btn btn-outline btn-sm">GITHUB</a>
           </div>
         </div>
 
@@ -1081,8 +1083,8 @@
           <h4 data-i18n="sup_h">WESPRZYJ ROZWÓJ PROTOTYPU (DONACJE)</h4>
           <p data-i18n="sup_p">Podoba Ci się projekt lub korzystasz z darmowego Demo.exe? Dobrowolna kawa pomaga nam finansować kolejne prototypy PCB, obudowy i testy EMC.</p>
           <div class="support-btns">
-            <a href="https://suppi.pl/" target="_blank" rel="noopener" id="btnSuppi" class="btn btn-outline btn-sm" data-i18n="sup_pl">SUPPI.PL (PL · 0%)</a>
-            <a href="https://ko-fi.com/" target="_blank" rel="noopener" id="btnKofi" class="btn btn-outline btn-sm" data-i18n="sup_eu">KO-FI (EU / WORLD · 0%)</a>
+            <a href="https://suppi.pl/eculab" target="_blank" rel="noopener" id="btnSuppi" class="btn btn-outline btn-sm" data-i18n="sup_pl">SUPPI.PL (PL · 0%)</a>
+            <a href="https://ko-fi.com/eculab" target="_blank" rel="noopener" id="btnKofi" class="btn btn-outline btn-sm" data-i18n="sup_eu">KO-FI (EU / WORLD · 0%)</a>
           </div>
         </div>
       </div>
@@ -1093,7 +1095,7 @@
 <footer>
   <div class="container foot-grid">
     <span data-i18n="foot_1">ECU LAB 16 · PROJEKTOWANE I TESTOWANE W POLSCE (UE)</span>
-    <span>CE EN 61326-1 · RoHS 3 · WEEE / BDO · GPSR (EU 2023/988)</span>
+    <span><a href="https://youtube.com/@eculabpro16" target="_blank" rel="noopener" style="color:var(--amber);">YouTube (@eculabpro16)</a> · <a href="https://github.com/eculabpro/eculab16pro" target="_blank" rel="noopener" style="color:var(--readout);">GitHub</a> · CE EN 61326-1 · RoHS 3 · GPSR</span>
   </div>
 </footer>
 
@@ -1109,8 +1111,10 @@
     formEndpoint: "",              // e.g. "https://formspree.io/f/xxxxxxx" or Cloudflare Worker -> Telegram
     contactEmail: "",              // e.g. "hello@eculab16.eu" (optional fallback for mailto button)
     demoUrl: "https://github.com/eculabpro/eculab16pro/releases/download/v1.0-demo/ECU_Lab_16_Demo.exe",
-    suppiUrl: "https://suppi.pl/", // your Suppi.pl profile (0% fee in PL)
-    kofiUrl: "https://ko-fi.com/"  // your Ko-fi profile (0% fee on tips after disabling Contributor)
+    youtubeUrl: "https://youtube.com/@eculabpro16",
+    githubUrl: "https://github.com/eculabpro/eculab16pro",
+    suppiUrl: "https://suppi.pl/eculab", // your Suppi.pl profile (0% fee in PL)
+    kofiUrl: "https://ko-fi.com/eculab"  // your Ko-fi profile (0% fee on tips after disabling Contributor)
   };
 
   const T = {
@@ -1672,6 +1676,8 @@
         btn.setAttribute("download", "ECU_Lab_16_Demo.exe");
       }
     });
+    if (LAUNCH_CONFIG.youtubeUrl) document.getElementById("btnYoutube").href = LAUNCH_CONFIG.youtubeUrl;
+    if (LAUNCH_CONFIG.githubUrl) document.getElementById("btnGithub").href = LAUNCH_CONFIG.githubUrl;
     if (LAUNCH_CONFIG.suppiUrl) document.getElementById("btnSuppi").href = LAUNCH_CONFIG.suppiUrl;
     if (LAUNCH_CONFIG.kofiUrl) document.getElementById("btnKofi").href = LAUNCH_CONFIG.kofiUrl;
   })();
